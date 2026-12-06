@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Faisal Iqbal – Mathematics, Machine Learning and Web</title>
+<meta name="description" content="Portfolio of Muhammad Faisal Iqbal, BS Mathematics student at BZU Multan working on machine learning, web projects and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#4a3426; --surface:#5a4130; --ink:#f6ecdb; --muted:#d3c1a8; --line:#76594a;
+  --accent:#e3ab3a; --accent-ink:#f0c15a; --deep:#f6ecdb;
+  --sans:"Space Grotesk",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65}
+h1,h2,h3,.nav,.btn,.tag,.label{font-family:var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* header */
+header.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--sans);font-weight:700;text-decoration:none}
+.nav{display:flex;gap:20px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--accent)}
+.menu-btn{display:none;font:inherit;font-family:var(--sans);background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:6px}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
+.kicker{font-family:var(--sans);color:var(--accent-ink);font-weight:500;margin:0 0 12px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+.lead{max-width:34em;color:var(--muted);margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px;border:2px solid var(--deep);background:var(--deep);color:#2a1b12}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.cv{background:var(--accent);border-color:var(--accent);color:#2a1b12}
+.btn:hover{filter:brightness(1.1)}
+.photo{justify-self:end;width:240px;height:240px;border-radius:50%;border:6px solid var(--accent);background:var(--bg);overflow:hidden;display:grid;place-items:center;font-family:var(--sans);font-size:4rem;font-weight:700;color:var(--muted)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.formula{margin-top:34px;font-family:var(--sans);color:var(--muted);font-size:15px;border-left:4px solid var(--accent);padding-left:14px}
+.formula b{display:block;color:var(--ink);font-size:20px;font-weight:500}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:2rem;margin:0 0 22px;letter-spacing:-.01em}
+h3{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.label{display:block;color:var(--muted);font-size:14px}
+.fact strong{font-family:var(--sans);font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card .meta{font-family:var(--sans);font-size:14px;color:var(--accent-ink);font-weight:500;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.card a.link{font-family:var(--sans);font-weight:500;color:var(--accent-ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+ul.goals{padding-left:20px}
+ul.goals li{margin-bottom:8px}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:15px;font-family:var(--sans)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .photo{grid-row:1;justify-self:end;width:150px;height:150px;font-size:2.6rem}
+  .two{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 22px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Muhammad Faisal Iqbal</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Goals</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">BS Mathematics student, BZU Multan</p>
+      <h1>Muhammad Faisal Iqbal</h1>
+      <p class="lead">I study mathematics and use it to build working things: machine learning models, exam and student web portals, and data analysis tools.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn cv" href="Faisal_CV.pdf" download>Download CV</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/faisal-jandran-16898928a" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="formula" aria-hidden="true"><b>ŷ = θ₀ + θ₁x</b>Fitting a model to data: where mathematics meets machine learning.</div>
+    </div>
+    <!-- Put your photo in the same folder and name it photo.jpg -->
+    <div class="photo">
+      <img src="photo.jpg" alt="Portrait of Muhammad Faisal Iqbal" onerror="this.remove();this.parentNode.textContent='MF'">
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p style="max-width:40em">I am a BS Mathematics student in my 7th semester at Bahauddin Zakariya University, Multan. This semester I am studying Fundamentals of Machine Learning and Generative AI, along with Optimization Theory, Game Theory and Cryptography.</p>
+    <p style="max-width:40em">I like projects with a real problem behind them. My machine learning project predicts expiry waste risk for the mango pulp and juice processing industry in Multan.</p>
+    <div class="facts">
+      <div class="fact"><span class="label">Degree</span><strong>BS Mathematics</strong></div>
+      <div class="fact"><span class="label">University</span><strong>BZU Multan</strong></div>
+      <div class="fact"><span class="label">Roll no.</span><strong>BSE-23-16</strong></div>
+      <div class="fact"><span class="label">Focus</span><strong>ML, GenAI, Web</strong></div>
+      <div class="fact"><span class="label">CGPA</span><strong>3.0 / 4.0</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <h2>Education and experience</h2>
+    <div class="two">
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="meta">Aug 2023 – Sep 2027</div>
+          <h3>BS Mathematics</h3>
+          <p>Bahauddin Zakariya University, Multan. CGPA 3.0 / 4.0.</p>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="meta">2020 – 2022</div>
+          <h3>Intermediate</h3>
+          <p>Punjab Group of College. 765 / 1100 marks.</p>
+        </div>
+        <div class="card">
+          <div class="meta">2018 – 2020</div>
+          <h3>Matriculation</h3>
+          <p>Army Public School &amp; College. 822 / 1100 marks.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="meta">Internship · Completed · June – August 2025</div>
+          <h3>Intern, MCB Khaliqabad Branch</h3>
+          <p>Gained hands-on experience in a working bank branch.</p>
+          <div class="tags"><span class="tag">Banking</span><span class="tag">Customer service</span></div>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="meta">Competition · May 2026</div>
+          <h3>Project leader, Smart Student Web Portal</h3>
+          <p>Led the team in the Academic Web Technology Design Competition.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <p style="margin:0">Punjabi (expert) · Urdu (fluent) · English (intermediate)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Mathematics and ML</h3><div class="tags"><span class="tag">Statistical modelling</span><span class="tag">Quantitative analysis</span><span class="tag">Optimization</span><span class="tag">Machine learning</span></div></div>
+      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript UI</span></div></div>
+      <div class="card"><h3>Office tools</h3><div class="tags"><span class="tag">MS Excel</span><span class="tag">MS Word</span><span class="tag">PowerPoint</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">In progress</div>
+        <h3>Expiry waste risk prediction</h3>
+        <p>A machine learning project that predicts expiry waste risk for the mango pulp and juice processing industry in Multan, Pakistan.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span></div>
+      </div>
+      <div class="card">
+        <div class="meta">Live</div>
+        <h3>ExamDesk: online exam website</h3>
+        <p>A website for conducting exams online.</p>
+        <a class="link" href="https://muhammadfaisaliqbal-pngp.github.io/examdesk-website/" target="_blank" rel="noopener">View the live site</a>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="card">
+        <div class="meta">Live</div>
+        <h3>AI Math Tutor</h3>
+        <p>An AI app that helps students work through mathematics problems.</p>
+        <a class="link" href="https://ai-math-tutor-b1e752.zapier.app" target="_blank" rel="noopener">Open the tutor</a>
+        <div class="tags"><span class="tag">Zapier</span><span class="tag">LLMs</span></div>
+      </div>
+      <div class="card">
+        <div class="meta">Competition</div>
+        <h3>Smart Student Web Portal</h3>
+        <p>A student portal built for the Academic Web Technology Design Competition, May 2026. I led the project.</p>
+        <div class="tags"><span class="tag">Web design</span><span class="tag">Teamwork</span></div>
+      </div>
+      <div class="card">
+        <div class="meta">Live</div>
+        <h3>This portfolio</h3>
+        <p>A personal site written in HTML and CSS and hosted on GitHub Pages.</p>
+        <a class="link" href="https://muhammadfaisaliqbal-pngp.github.io/Faisal-pngp-/" target="_blank" rel="noopener">Open the site</a>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="wrap">
+    <h2>What I am working towards</h2>
+    <ul class="goals">
+      <li>Finish and refine my expiry waste risk prediction project.</li>
+      <li>Build more AI applications with generative AI tools.</li>
+      <li>Strengthen my Python and data analysis skills.</li>
+      <li>Document every project on GitHub and LinkedIn.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Let’s connect</h2>
+    <p>I am open to internships, collaborations and conversations about machine learning and web projects.</p>
+    <div class="contact-links">
+      <a class="btn" href="mailto:faisaljandran007@gmail.com">Email me</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/faisal-jandran-16898928a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn alt" href="https://github.com/muhammadfaisaliqbal-pngp" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn cv" href="Faisal_CV.pdf" download>Download CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Muhammad Faisal Iqbal · BS Mathematics, BZU Multan</div>
+</footer>
+
+<script>
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+</script>
+</body>
+</html>
